@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-131-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco1312",
+  "ontologySha256": "89a0fb9fae8eb6cde84cd96fa129efc98afed749ef35ae64f220370f635cec95",
+  "ontologyMetadataSha256": "8ed4090b5265f4547602e93a12fce1d5df5eaf3475315aa7676fed595866e3fb",
+  "sdkTreeSha256": "51a6314868d9eb630adbd5fa35c2bdc8a0daeaa9dc219b2fc4eca2ac55262f03",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "482696e76347ba112f965c7ffd5d4ac1e7b5a7731174021fdf51e4884548ae8f"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "27ac9df9baa1eaff73e6efffebfcb2ac6f035fedac20f2476524f684291dbfef"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "688c6756390cd226d23130105a1d8b0fe09c34b9fc699f4b7667fd161826011b"
+    },
+    {
+      "path": "sdk/ontology/actions/approveSupplyOrder.ts",
+      "sha256": "4f6fc16b67c9475d47417596ddeb53b3229f628bd56e756bc8d65917f468b3ab"
+    },
+    {
+      "path": "sdk/ontology/actions/flagWaterAnomaly.ts",
+      "sha256": "c10d2f886ad3ee5a7a385e4917c2f324dcf9bd5adfc9bb7e36aa15903d77abb5"
+    },
+    {
+      "path": "sdk/ontology/actions/logHarvestBatch.ts",
+      "sha256": "e789a780127da3715734b052d8eab4d1310a5b406ad4e969580c938aa04791b1"
+    },
+    {
+      "path": "sdk/ontology/actions/registerRobotIdentity.ts",
+      "sha256": "ecb08b5a1a6ff29d78157c1d2ef2c89952190eee30b2b43c38e1a8e9806fbd76"
+    },
+    {
+      "path": "sdk/ontology/actions/updateProductionSchedule.ts",
+      "sha256": "059b7ae7e7653248e4785d70e440a06db25f31eeee39e51d74176c40ef7d5b14"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "6d26c42bce6213ef55e6b0642742bbe7e65a94c9f46d860416096d40566b9aa7"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "5334fd75d7e6d3e44cca806de6c28060a1611b3e19dd29317c8dd4e49dd5c17b"
+    },
+    {
+      "path": "sdk/ontology/objects/HarvestBatch.ts",
+      "sha256": "c396c71ee95d730ee95fe5a3e9941fa3b8e87954c606b2afe5b2f1fada8797bf"
+    },
+    {
+      "path": "sdk/ontology/objects/PondZone.ts",
+      "sha256": "2a84e9fb9e90cc0f7124fe7dcc037a89e5389d5934b4e982111c0bd5a2a8691b"
+    },
+    {
+      "path": "sdk/ontology/objects/ProductionSchedule.ts",
+      "sha256": "6097350bf99bff2d7b930f84bf732f7a8a6fca5dbae1db6fc97b8808b2d8954f"
+    },
+    {
+      "path": "sdk/ontology/objects/RobotIdentity.ts",
+      "sha256": "740af1204d853c199ff7b9ea218108f1527422a700cc574b6c0e6d5267003c24"
+    },
+    {
+      "path": "sdk/ontology/objects/SupplyOrder.ts",
+      "sha256": "c2697d5c7945bdf5d1362797e87395845990812540328bdd97306b8a9fe456f2"
+    },
+    {
+      "path": "sdk/ontology/objects/WaterQualityReading.ts",
+      "sha256": "640ada7f9267c4941898b0a2672d9085c4dbf2793c75cc6b3bd0277609773523"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
