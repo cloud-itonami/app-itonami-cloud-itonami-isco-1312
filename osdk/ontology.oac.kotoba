@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-1312
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.aquacultureproductionmanagement.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-1312")
+  (:iri-base "https://itonami.cloud/ns/aquaculture-production-management#")
+
+  (class :aquaculture-production-management/HarvestBatch
+    (:extends [:kotoba/Resource])
+    (:implements [:aquaculture-production-management/DomainGovernedArtifact])
+    (:primary-key :aquaculture-production-management/entityId)
+    (:required [:aquaculture-production-management/entityId :aquaculture-production-management/speciesCode :aquaculture-production-management/yieldWeightKg :aquaculture-production-management/harvestTimestamp :aquaculture-production-management/robotOperatorId :aquaculture-production-management/governorApproved])
+    (:invariant "The governor must independently gate all :high and :safety-critical actions; it never dispatches hardware directly.")
+    (:meaning "governor"))
+
+  (class :aquaculture-production-management/PondZone
+    (:extends [:kotoba/Resource])
+    (:implements [:aquaculture-production-management/DomainGovernedArtifact])
+    (:primary-key :aquaculture-production-management/entityId)
+    (:required [:aquaculture-production-management/entityId :aquaculture-production-management/zoneName :aquaculture-production-management/waterVolumeM3 :aquaculture-production-management/stockDensityPerM3 :aquaculture-production-management/lastWaterQualityCheck])
+    (:invariant "The actor proposes actions based on sensor data and schedule state but cannot unilaterally execute them.")
+    (:meaning "actor"))
+
+  (class :aquaculture-production-management/SupplyOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:aquaculture-production-management/DomainGovernedArtifact])
+    (:primary-key :aquaculture-production-management/entityId)
+    (:required [:aquaculture-production-management/entityId :aquaculture-production-management/orderType :aquaculture-production-management/quantityKg :aquaculture-production-management/estimatedCostUsd :aquaculture-production-management/orderTimestamp :aquaculture-production-management/governorDecision])
+    (:invariant "All production records, yield logs, and supply orders are persisted in the operation's own store, not in an external SaaS.")
+    (:meaning "store"))
+
+  (class :aquaculture-production-management/WaterQualityReading
+    (:extends [:kotoba/Resource])
+    (:implements [:aquaculture-production-management/DomainGovernedArtifact])
+    (:primary-key :aquaculture-production-management/entityId)
+    (:required [:aquaculture-production-management/entityId :aquaculture-production-management/dissolvedOxygenMgL :aquaculture-production-management/phLevel :aquaculture-production-management/temperatureCelsius :aquaculture-production-management/salinityPpt :aquaculture-production-management/readingTimestamp :aquaculture-production-management/anomalyFlagged])
+    (:invariant "The advisor provides recommendations to the actor but has no authority to override governor decisions.")
+    (:meaning "advisor"))
+
+  (class :aquaculture-production-management/ProductionSchedule
+    (:extends [:kotoba/Resource])
+    (:implements [:aquaculture-production-management/DomainGovernedArtifact])
+    (:primary-key :aquaculture-production-management/entityId)
+    (:required [:aquaculture-production-management/entityId :aquaculture-production-management/scheduleName :aquaculture-production-management/startDate :aquaculture-production-management/endDate :aquaculture-production-management/isActive :aquaculture-production-management/governorRevisionCount])
+    (:invariant "Operations coordinates harvest scheduling, yield logging, and resource planning as a unified workflow.")
+    (:meaning "operations"))
+
+  (class :aquaculture-production-management/RobotIdentity
+    (:extends [:kotoba/Resource])
+    (:implements [:aquaculture-production-management/DomainGovernedArtifact])
+    (:primary-key :aquaculture-production-management/entityId)
+    (:required [:aquaculture-production-management/entityId :aquaculture-production-management/robotName :aquaculture-production-management/trustLevel :aquaculture-production-management/capabilitiesJson :aquaculture-production-management/lastHeartbeat :aquaculture-production-management/isOnline])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A registered data-collection robot with credentials, capabilities, and governor trust level."))
+
+  (relation :aquaculture-production-management/harvestBatchInZone
+    (:from :aquaculture-production-management/HarvestBatch)
+    (:to :aquaculture-production-management/PondZone)
+    (:foreign-key :aquaculture-production-management/entityId))
+
+  (relation :aquaculture-production-management/waterQualityReadingInZone
+    (:from :aquaculture-production-management/WaterQualityReading)
+    (:to :aquaculture-production-management/PondZone)
+    (:foreign-key :aquaculture-production-management/entityId))
+
+  (relation :aquaculture-production-management/supplyOrderForSchedule
+    (:from :aquaculture-production-management/SupplyOrder)
+    (:to :aquaculture-production-management/ProductionSchedule)
+    (:foreign-key :aquaculture-production-management/entityId))
+
+  (relation :aquaculture-production-management/robotOperatesInZone
+    (:from :aquaculture-production-management/RobotIdentity)
+    (:to :aquaculture-production-management/PondZone)
+    (:foreign-key :aquaculture-production-management/entityId))
+
+  (relation :aquaculture-production-management/harvestBatchByRobot
+    (:from :aquaculture-production-management/HarvestBatch)
+    (:to :aquaculture-production-management/RobotIdentity)
+    (:foreign-key :aquaculture-production-management/entityId))
+
+  (action :aquaculture-production-management/log-harvest-batch
+    (:target :aquaculture-production-management/HarvestBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new harvest batch record from robot sensor data, pending governor approval."))
+
+  (action :aquaculture-production-management/approve-supply-order
+    (:target :aquaculture-production-management/SupplyOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Governor action to approve or reject a robot-proposed supply order."))
+
+  (action :aquaculture-production-management/flag-water-anomaly
+    (:target :aquaculture-production-management/WaterQualityReading)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a water quality reading as anomalous and triggers a governor review."))
+
+  (action :aquaculture-production-management/update-production-schedule
+    (:target :aquaculture-production-management/ProductionSchedule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Adjusts harvest cycles, stocking rotations, or maintenance windows in the schedule."))
+
+  (action :aquaculture-production-management/register-robot-identity
+    (:target :aquaculture-production-management/RobotIdentity)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new data-collection robot with capabilities and assigns a governor trust level."))
+
+)
