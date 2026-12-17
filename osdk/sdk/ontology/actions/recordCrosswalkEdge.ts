@@ -8,13 +8,19 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace registerRobotIdentity {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    capabilitiesJson: {
-      displayName: 'CapabilitiesJson';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -23,17 +29,17 @@ export namespace registerRobotIdentity {
       nullable: false;
       type: 'timestamp';
     };
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -47,26 +53,32 @@ export namespace registerRobotIdentity {
       nullable: false;
       type: 'string';
     };
-    isOnline: {
-      displayName: 'IsOnline';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    lastHeartbeat: {
-      displayName: 'LastHeartbeat';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    robotName: {
-      displayName: 'RobotName';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    trustLevel: {
-      displayName: 'TrustLevel';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,28 +98,32 @@ export namespace registerRobotIdentity {
   };
 
   /**
-   * Registers a new data-collection robot with capabilities and assigns a governor trust level.
+   * Record a verified crosswalk edge from ISCO-1312.
    */
   export interface Params {
-    readonly capabilitiesJson: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
+    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isOnline?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastHeartbeat?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly robotName: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly trustLevel: ActionParam.PrimitiveType<'string'>;
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,68 +133,70 @@ export namespace registerRobotIdentity {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new data-collection robot with capabilities and assigns a governor trust level.
+     * Record a verified crosswalk edge from ISCO-1312.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: registerRobotIdentity.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<registerRobotIdentity.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Registers a new data-collection robot with capabilities and assigns a governor trust level.
+ * Record a verified crosswalk edge from ISCO-1312.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} capabilitiesJson
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isOnline]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastHeartbeat]
- * @param {ActionParam.PrimitiveType<"string">} robotName
- * @param {ActionParam.PrimitiveType<"string">} trustLevel
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface registerRobotIdentity extends ActionDefinition<registerRobotIdentity.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'registerRobotIdentity';
-    description: 'Registers a new data-collection robot with capabilities and assigns a governor trust level.';
-    displayName: 'Register Robot Identity';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISCO-1312.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      RobotIdentity: {
+      Isco1312CrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: registerRobotIdentity.ParamsDefinition;
-    rid: 'ri.action.register-robot-identity';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'register-robot-identity';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: registerRobotIdentity.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'registerRobotIdentity';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'register-robot-identity';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const registerRobotIdentity: registerRobotIdentity = {
-  apiName: 'registerRobotIdentity',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'register-robot-identity',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };

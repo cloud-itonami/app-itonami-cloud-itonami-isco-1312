@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PondZone } from './PondZone.js';
-import type { HarvestBatch } from './HarvestBatch.js';
+import type { Isco1312ConceptNode } from './Isco1312ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RobotIdentity {
+export namespace Isco1312CrosswalkEdge {
   export type PropertyKeys =
-    | 'capabilitiesJson'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isOnline'
-    | 'lastHeartbeat'
-    | 'robotName'
-    | 'trustLevel'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly operatedZones: PondZone.ObjectSet;
-    readonly robot: $SingleLinkAccessor<HarvestBatch>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco1312ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CapabilitiesJson'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly capabilitiesJson: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -52,15 +58,15 @@ export namespace RobotIdentity {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -76,27 +82,33 @@ export namespace RobotIdentity {
     /**
      *   property status: active
      *
-     *   display name: 'IsOnline'
+     *   display name: 'MappingRelation'
      */
-    readonly isOnline: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastHeartbeat'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastHeartbeat: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RobotName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly robotName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TrustLevel'
+     *   display name: 'TargetConceptCode'
      */
-    readonly trustLevel: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace RobotIdentity {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RobotIdentity, RobotIdentity.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco1312CrosswalkEdge, Isco1312CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RobotIdentity.Props = keyof RobotIdentity.Props,
-  > = $Osdk.Instance<RobotIdentity, OPTIONS, K>;
+    K extends keyof Isco1312CrosswalkEdge.Props = keyof Isco1312CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco1312CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RobotIdentity.Props = keyof RobotIdentity.Props,
+    K extends keyof Isco1312CrosswalkEdge.Props = keyof Isco1312CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RobotIdentity extends $ObjectTypeDefinition {
+export interface Isco1312CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RobotIdentity';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco1312CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RobotIdentity.ObjectSet;
-    props: RobotIdentity.Props;
-    linksType: RobotIdentity.Links;
-    strictProps: RobotIdentity.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'RobotIdentity';
-    description: 'A registered data-collection robot with credentials, capabilities, and governor trust level.';
-    displayName: 'Robot Identity';
+    objectSet: Isco1312CrosswalkEdge.ObjectSet;
+    props: Isco1312CrosswalkEdge.Props;
+    linksType: Isco1312CrosswalkEdge.Links;
+    strictProps: Isco1312CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco1312CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-1312 concepts to external registries.';
+    displayName: 'ISCO-1312 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,30 @@ export interface RobotIdentity extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      operatedZones: $ObjectMetadata.Link<PondZone, true>;
-      robot: $ObjectMetadata.Link<HarvestBatch, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco1312ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CapabilitiesJson'
+       *   display name: 'CanonicalTargetId'
        */
-      capabilitiesJson: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,15 +193,15 @@ export interface RobotIdentity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +217,33 @@ export interface RobotIdentity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOnline'
+       *   display name: 'MappingRelation'
        */
-      isOnline: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastHeartbeat'
+       *   display name: 'OntologyVerificationState'
        */
-      lastHeartbeat: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RobotName'
+       *   display name: 'RepositoryAnchorId'
        */
-      robotName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TrustLevel'
+       *   display name: 'TargetConceptCode'
        */
-      trustLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface RobotIdentity extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.RobotIdentity';
+    rid: 'ri.Isco1312CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RobotIdentity = {
+export const Isco1312CrosswalkEdge = {
   type: 'object',
-  apiName: 'RobotIdentity',
+  apiName: 'Isco1312CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RobotIdentity',
+    rid: 'ri.Isco1312CrosswalkEdge',
   },
-} satisfies RobotIdentity & { internalDoNotUseMetadata: { rid: string } } as RobotIdentity;
+} satisfies Isco1312CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco1312CrosswalkEdge;
